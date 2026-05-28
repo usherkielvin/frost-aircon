@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | FROST</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">FROST</a>
+    <a class="button" href="signup.html">Sign Up</a>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card">
+      <p class="label">Account access</p>
+      <h1>Log In</h1>
+      <p>Enter your email and password to open your dashboard.</p>
+
+      <div id="login-error" class="message error"></div>
+      <div id="login-success" class="message success"></div>
+
+      <form onsubmit="loginUser(event)">
+        <label>
+          Email Address
+          <input type="email" name="email" placeholder="Enter email address" required>
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Enter password" required>
+        </label>
+        <button class="button primary full" type="submit">Continue</button>
+      </form>
+
+      <p class="form-link">No account yet? <a href="signup.html">Create one</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">FROST Aircon Services &copy; 2026</footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

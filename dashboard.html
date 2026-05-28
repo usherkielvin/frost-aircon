@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard | FROST</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">FROST</a>
+    <div class="topbar-actions">
+      <span id="customer-name"></span>
+      <button class="button" type="button" onclick="logoutUser()">Log Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-page">
+    <section class="container">
+      <p class="label">Customer dashboard</p>
+      <h1>Book a Service</h1>
+      <p class="page-note">Submit a request and check your ticket status.</p>
+
+      <div class="dashboard-layout">
+        <section class="panel">
+          <h2>Request Form</h2>
+          <div id="booking-message" class="message success"></div>
+
+          <form onsubmit="submitBooking(event)">
+            <div class="form-grid">
+              <label>
+                Your Name
+                <input type="text" id="booking-name" readonly>
+              </label>
+              <label>
+                Email
+                <input type="email" id="booking-email" readonly>
+              </label>
+            </div>
+
+            <label>
+              Phone Number
+              <input type="tel" id="booking-phone" name="phone" required>
+            </label>
+
+            <div class="form-grid">
+              <label>
+                Service Type
+                <select name="serviceType" required>
+                  <option value="" disabled selected>Select service</option>
+                  <option>Aircon Cleaning - PHP 1,000</option>
+                  <option>Aircon Survey - PHP 500</option>
+                  <option>Aircon Installation - PHP 7,500</option>
+                  <option>Aircon Check-Up</option>
+                </select>
+              </label>
+              <label>
+                Aircon Type
+                <select name="airconType" required>
+                  <option>Window Type</option>
+                  <option selected>Split Type</option>
+                  <option>Floor Mounted</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                Preferred Date
+                <input type="date" id="booking-date" name="date" required>
+              </label>
+              <label>
+                Preferred Time
+                <select name="time" required>
+                  <option>08:00 AM</option>
+                  <option selected>10:00 AM</option>
+                  <option>01:00 PM</option>
+                  <option>03:00 PM</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Service Address
+              <input type="text" id="booking-address" name="address" required>
+            </label>
+
+            <label>
+              Concern
+              <textarea name="description" placeholder="Example: The unit is not cooling well."></textarea>
+            </label>
+
+            <button class="button primary full" type="submit">Submit Request</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>My Requests</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref</th>
+                  <th>Service</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="customer-bookings">
+                <tr><td colspan="5" class="empty">No service requests yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">FROST Aircon Services &copy; 2026</footer>
+  <script src="js/script.js"></script>
+  <script>loadCustomerDashboard();</script>
+</body>
+</html>

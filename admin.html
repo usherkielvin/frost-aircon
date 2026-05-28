@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | FROST</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">FROST</a>
+    <div class="topbar-actions">
+      <span class="role-badge">Admin</span>
+      <button class="button" type="button" onclick="logoutUser()">Log Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-page">
+    <section class="container">
+      <p class="label">Staff dashboard</p>
+      <h1>Manage Requests</h1>
+      <p class="page-note">Review customer bookings and update their status.</p>
+
+      <div class="stats">
+        <div><strong id="count-total">0</strong><span>Total</span></div>
+        <div><strong id="count-pending">0</strong><span>Pending</span></div>
+        <div><strong id="count-scheduled">0</strong><span>Scheduled</span></div>
+        <div><strong id="count-completed">0</strong><span>Completed</span></div>
+      </div>
+
+      <section class="panel no-padding">
+        <div class="panel-title">
+          <h2>Service Requests</h2>
+          <p>Change the dropdown to update status.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref ID</th>
+                <th>Customer</th>
+                <th>Service</th>
+                <th>Schedule</th>
+                <th>Concern</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-bookings">
+              <tr><td colspan="6" class="empty">No service requests yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">FROST Aircon Services &copy; 2026</footer>
+  <script src="js/script.js"></script>
+  <script>loadAdminDashboard();</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | FROST</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">FROST</a>
+    <a class="button" href="login.html">Log In</a>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card wide">
+      <p class="label">New customer</p>
+      <h1>Create Account</h1>
+      <p>This demo saves temporary data in the browser only. No database connection is used.</p>
+
+      <div id="signup-error" class="message error"></div>
+      <div id="signup-success" class="message success"></div>
+
+      <form onsubmit="signupUser(event)">
+        <div class="form-grid">
+          <label>
+            Full Name
+            <input type="text" name="fullName" placeholder="Enter full name" required>
+          </label>
+          <label>
+            Email Address
+            <input type="email" name="email" placeholder="Enter email address" required>
+          </label>
+          <label>
+            Phone Number
+            <input type="tel" name="phone" placeholder="Enter phone number" required>
+          </label>
+          <label>
+            Home Address
+            <input type="text" name="address" placeholder="Street, barangay, city" required>
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="At least 8 characters" required>
+          </label>
+          <label>
+            Confirm Password
+            <input type="password" name="confirmPassword" placeholder="Repeat password" required>
+          </label>
+        </div>
+        <button class="button primary full" type="submit">Create Account</button>
+      </form>
+
+      <p class="form-link">Already registered? <a href="login.html">Log in</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">FROST Aircon Services &copy; 2026</footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
